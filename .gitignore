@@ -1,0 +1,14 @@
+.env
+backend/.env
+node_modules/
+dist/
+coverage/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+.idea/
+.vscode/
+*.iml
+.DS_Store
