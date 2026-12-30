@@ -235,7 +235,7 @@ class _NexusHomeState extends State<NexusHome> {
     _ChatPreview('مجموعة الشباب', 'محمد: أرسلت الملف في القروب', '١:٥٨ م', Color(0xFF8B5CF6), unread: 5),
     _ChatPreview('سارة', 'شكراً شديد ❤️', '١٢:٤٠ م', Color(0xFFDB6B91), online: true),
     _ChatPreview('فريق المشروع', 'أنت: خلونا نراجع الخطة', 'أمس', Color(0xFF0F9D83)),
-    _ChatPreview('مصطفى علي', 'مكالمة فائتة', 'أمس', Color(0xFFB7791F')),
+    _ChatPreview('مصطفى علي', 'مكالمة فائتة', 'أمس', Color(0xFFB7791F)),
   ];
 
   @override
