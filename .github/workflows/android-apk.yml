@@ -1,0 +1,55 @@
+name: Build NEXUS Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Ensure Android Gradle scaffold exists (preserving custom Kotlin)
+        working-directory: mobile
+        shell: bash
+        run: |
+          if [ ! -f android/build.gradle ] && [ ! -f android/build.gradle.kts ]; then
+            cp -r android/app/src/main/kotlin /tmp/nexus_kotlin_backup
+            flutter create --platforms=android --org com.nexus --project-name nexus_messenger .
+            cp -r /tmp/nexus_kotlin_backup/* android/app/src/main/kotlin/
+            rm -rf /tmp/nexus_kotlin_backup
+          fi
+
+      - name: Install dependencies
+        working-directory: mobile
+        run: flutter pub get
+
+      - name: Build installable debug APK
+        working-directory: mobile
+        run: flutter build apk --debug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEXUS-Messenger-debug-APK
+          path: mobile/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
